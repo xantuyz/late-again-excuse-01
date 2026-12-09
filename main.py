@@ -13,6 +13,12 @@ OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
+    if not ENTRY.strip():
+        raise ValueError("ENTRY must not be blank")
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise ValueError("ENTRY must be a single line (no newline characters)")
+    if not 1 <= len(ENTRY) <= 140:
+        raise ValueError("ENTRY must be 1-140 characters, got %d" % len(ENTRY))
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     data = ENTRY.encode("utf-8")
